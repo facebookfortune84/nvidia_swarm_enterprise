@@ -1,0 +1,107 @@
+{
+  "name": "Build Workforce",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ManualTrigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://api:8000/build_agents",
+        "method": "POST",
+        "responseFormat": "json"
+      },
+      "id": "HTTP Build Agents",
+      "name": "HTTP Build Agents",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 2,
+      "position": [550, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json[\"status\"]}}",
+              "operation": "equal",
+              "value2": "OK"
+            }
+          ]
+        }
+      },
+      "id": "IF Build OK",
+      "name": "IF Build OK",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "text": "Workforce build completed successfully."
+      },
+      "id": "Build Success Log",
+      "name": "Build Success Log",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [1150, 260]
+    },
+    {
+      "parameters": {
+        "text": "Workforce build failed."
+      },
+      "id": "Build Failure Log",
+      "name": "Build Failure Log",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [1150, 340]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Build Agents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Build Agents": {
+      "main": [
+        [
+          {
+            "node": "IF Build OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Build OK": {
+      "main": [
+        [
+          {
+            "node": "Build Success Log",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Failure Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "versionId": "build-workforce-v1"
+}

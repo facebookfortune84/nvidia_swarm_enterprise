@@ -1,0 +1,14 @@
+# Core API + Server
+fastapi
+uvicorn
+
+# Multi-Agent Engine
+swarms
+
+# Environment & System Utilities
+python-dotenv
+psutil
+requests
+
+# Optional but recommended for dashboard + utilities
+jinja2

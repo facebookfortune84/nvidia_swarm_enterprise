@@ -1,0 +1,114 @@
+{
+  "name": "Run Mission",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "run-mission",
+        "options": {}
+      },
+      "id": "Webhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://api:8000/run_mission",
+        "method": "POST",
+        "responseFormat": "json",
+        "jsonParameters": true,
+        "options": {},
+        "bodyParametersJson": "={\"objective\": $json[\"objective\"], \"retries\": 1}"
+      },
+      "id": "HTTP Run Mission",
+      "name": "HTTP Run Mission",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 2,
+      "position": [550, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json[\"status\"]}}",
+              "operation": "equal",
+              "value2": "OK"
+            }
+          ]
+        }
+      },
+      "id": "IF Mission OK",
+      "name": "IF Mission OK",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "fileName": "/data/mission_{{$now}}.md",
+        "fileContent": "={{$json[\"result\"]}}"
+      },
+      "id": "Write Mission File",
+      "name": "Write Mission File",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [1150, 260]
+    },
+    {
+      "parameters": {
+        "text": "Mission failed."
+      },
+      "id": "Mission Failure Log",
+      "name": "Mission Failure Log",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [1150, 340]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Run Mission",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Run Mission": {
+      "main": [
+        [
+          {
+            "node": "IF Mission OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Mission OK": {
+      "main": [
+        [
+          {
+            "node": "Write Mission File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mission Failure Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "versionId": "run-mission-v1"
+}

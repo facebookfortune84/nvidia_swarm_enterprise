@@ -1,0 +1,18 @@
+Dependency Error: cannot import name 'github_api' from 'swarms_tools' (F:\nvidia_swarm_enterprise\venv\lib\site-packages\swarms_tools\__init__.py). Ensure 'swarms' and 'swarms-tools' are installed.
+Dependency Error: cannot import name 'Tool' from 'swarms' (F:\nvidia_swarm_enterprise\venv\lib\site-packages\swarms\__init__.py). Ensure 'swarms' and 'swarms-tools' are installed.
+Panic Error: HierarchicalSwarm
+UNRECOVERABLE PANIC: No agents found in the swarm. At least one agent must be provided to create a hierarchical swarm.
+UNRECOVERABLE PANIC: No agents found in the swarm. At least one agent must be provided to create a hierarchical swarm.
+DEPLOYMENT FATAL: Swarms core components missing. cannot import name 'get_tools_for_agent' from 'tools.enterprise_tools' (F:\nvidia_swarm_enterprise\tools\enterprise_tools.py)
+Swarm Logic Failure on attempt 1: No agents found in the swarm. At least one agent must be provided to create a hierarchical swarm.
+Swarm Logic Failure on attempt 2: No agents found in the swarm. At least one agent must be provided to create a hierarchical swarm.
+Swarm Logic Failure on attempt 3: No agents found in the swarm. At least one agent must be provided to create a hierarchical swarm.
+ENGINE PANIC: can only concatenate str (not "list") to str
+UNRECOVERABLE SYSTEM PANIC: can only concatenate str (not "list") to str
+Traceback (most recent call last):
+  File "F:\nvidia_swarm_enterprise\main.py", line 223, in <module>
+    engine.archive_report(final_summary)
+  File "F:\nvidia_swarm_enterprise\main.py", line 204, in archive_report
+    f.write(metadata + content)
+TypeError: can only concatenate str (not "list") to str
+
